@@ -78,6 +78,12 @@ type AudioOptions = {
   languageHints?: string[];
 
   /**
+   * When true, the model will restrict recognition to the specific languages specified in `languageHints`.
+   * This is best-effort, not a hard guarantee. Language restriction is most robust when only one language is provided.
+   */
+  languageHintsStrict?: boolean;
+
+  /**
    * Context string to pass to the API.
    */
   context?: Context;
@@ -384,6 +390,7 @@ export class SonioxClient {
       sample_rate: opts.sampleRate,
       num_channels: opts.numChannels,
       language_hints: opts.languageHints,
+      language_hints_strict: opts.languageHintsStrict,
       context: opts.context,
       enable_speaker_diarization: opts.enableSpeakerDiarization,
       enable_language_identification: opts.enableLanguageIdentification,

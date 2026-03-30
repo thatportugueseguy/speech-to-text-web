@@ -5,6 +5,7 @@ export interface SpeechToTextAPIRequest {
   sample_rate?: number;
   num_channels?: number;
   language_hints?: string[];
+  language_hints_strict?: boolean;
   context?: Context;
   enable_speaker_diarization?: boolean;
   enable_language_identification?: boolean;
